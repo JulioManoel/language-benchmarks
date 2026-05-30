@@ -1,0 +1,20 @@
+{
+  "service": "rust",
+  "scenario": "full-suite",
+  "phase": "benchmark",
+  "suite": "full",
+  "timestamp": "2026-05-24T15:14:55.179Z",
+  "metrics": {
+    "rps": 1200.1839808642983,
+    "avg_latency_ms": 803.7140005433336,
+    "p95_ms": 2209.377393999999,
+    "p99_ms": 0,
+    "error_rate": 0.0019546110455201365,
+    "total_requests": 152460
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/rust"
+  }
+}

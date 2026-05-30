@@ -1,0 +1,27 @@
+{
+  "service": "rust",
+  "scenario": "cpu",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:10:21.378Z",
+  "metrics": {
+    "rps": 912.663292774029,
+    "avg_latency_ms": 1072.5054835748033,
+    "p95_ms": 2109.6406211499993,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 112810
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/rust",
+    "variants": [
+      "/cpu?type=sha256",
+      "/cpu?type=gzip",
+      "/cpu?type=math",
+      "/cpu?type=fibonacci&n=30",
+      "/cpu?type=image"
+    ]
+  }
+}

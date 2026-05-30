@@ -1,0 +1,26 @@
+{
+  "service": "node",
+  "scenario": "io",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:47:17.061Z",
+  "metrics": {
+    "rps": 791.3103956869946,
+    "avg_latency_ms": 1102.2633682813903,
+    "p95_ms": 2148.2597890499987,
+    "p99_ms": 0,
+    "error_rate": 0.003434166301329826,
+    "total_requests": 109488
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/node",
+    "variants": [
+      "/io?type=redis",
+      "/io?type=file",
+      "/io?type=http",
+      "/io?type=websocket"
+    ]
+  }
+}

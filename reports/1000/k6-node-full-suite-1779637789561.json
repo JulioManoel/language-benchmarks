@@ -1,0 +1,20 @@
+{
+  "service": "node",
+  "scenario": "full-suite",
+  "phase": "benchmark",
+  "suite": "full",
+  "timestamp": "2026-05-24T15:49:49.561Z",
+  "metrics": {
+    "rps": 422.94017526525306,
+    "avg_latency_ms": 2052.4878461236535,
+    "p95_ms": 4436.341511149997,
+    "p99_ms": 0,
+    "error_rate": 0.0047444910311780835,
+    "total_requests": 63442
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/node"
+  }
+}

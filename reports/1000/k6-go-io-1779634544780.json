@@ -1,0 +1,26 @@
+{
+  "service": "go",
+  "scenario": "io",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T14:55:44.780Z",
+  "metrics": {
+    "rps": 3330.677948145631,
+    "avg_latency_ms": 280.8553216308836,
+    "p95_ms": 512.3199713,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 401364
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/go",
+    "variants": [
+      "/io?type=redis",
+      "/io?type=file",
+      "/io?type=http",
+      "/io?type=websocket"
+    ]
+  }
+}

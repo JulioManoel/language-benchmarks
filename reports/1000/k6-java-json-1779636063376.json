@@ -1,0 +1,23 @@
+{
+  "service": "java",
+  "scenario": "json",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:21:03.376Z",
+  "metrics": {
+    "rps": 3198.076052365269,
+    "avg_latency_ms": 296.49476172719227,
+    "p95_ms": 529.1122657,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 384154
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/java",
+    "variants": [
+      "/json"
+    ]
+  }
+}

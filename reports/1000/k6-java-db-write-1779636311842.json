@@ -1,0 +1,25 @@
+{
+  "service": "java",
+  "scenario": "db-write",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:25:11.842Z",
+  "metrics": {
+    "rps": 543.5226547990751,
+    "avg_latency_ms": 1801.9424762549866,
+    "p95_ms": 2937.0321225,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 66891
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/java",
+    "variants": [
+      "/db-write",
+      "/db-write",
+      "/db-write"
+    ]
+  }
+}

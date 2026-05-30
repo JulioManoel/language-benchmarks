@@ -1,0 +1,25 @@
+{
+  "service": "node",
+  "scenario": "db-read",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:39:57.976Z",
+  "metrics": {
+    "rps": 735.7463356970552,
+    "avg_latency_ms": 1220.6056029293939,
+    "p95_ms": 2365.87391365,
+    "p99_ms": 0,
+    "error_rate": 0.004415547588665411,
+    "total_requests": 98742
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/node",
+    "variants": [
+      "/db-read",
+      "/db-read?type=paginated&page=1&limit=20",
+      "/db-read?type=join"
+    ]
+  }
+}

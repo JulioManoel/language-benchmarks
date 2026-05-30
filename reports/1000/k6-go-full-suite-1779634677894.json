@@ -1,0 +1,20 @@
+{
+  "service": "go",
+  "scenario": "full-suite",
+  "phase": "benchmark",
+  "suite": "full",
+  "timestamp": "2026-05-24T14:57:57.893Z",
+  "metrics": {
+    "rps": 1060.592257023524,
+    "avg_latency_ms": 891.9021040730576,
+    "p95_ms": 3436.882177749998,
+    "p99_ms": 0,
+    "error_rate": 0.0014768388444636553,
+    "total_requests": 138810
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/go"
+  }
+}

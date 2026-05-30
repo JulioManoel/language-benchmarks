@@ -1,0 +1,23 @@
+{
+  "service": "go",
+  "scenario": "plaintext",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T14:45:21.683Z",
+  "metrics": {
+    "rps": 4831.636727174852,
+    "avg_latency_ms": 173.21248230342306,
+    "p95_ms": 355.86477575,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 580154
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/go",
+    "variants": [
+      "/plaintext"
+    ]
+  }
+}

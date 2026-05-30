@@ -1,0 +1,27 @@
+{
+  "service": "node",
+  "scenario": "cpu",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:44:56.529Z",
+  "metrics": {
+    "rps": 219.87228584124216,
+    "avg_latency_ms": 3918.4968261686254,
+    "p95_ms": 7763.890467,
+    "p99_ms": 0,
+    "error_rate": 0.020496649586125345,
+    "total_requests": 32981
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/node",
+    "variants": [
+      "/cpu?type=sha256",
+      "/cpu?type=gzip",
+      "/cpu?type=math",
+      "/cpu?type=fibonacci&n=30",
+      "/cpu?type=image"
+    ]
+  }
+}

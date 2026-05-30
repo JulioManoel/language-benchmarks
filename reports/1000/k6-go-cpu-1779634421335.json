@@ -1,0 +1,27 @@
+{
+  "service": "go",
+  "scenario": "cpu",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T14:53:41.335Z",
+  "metrics": {
+    "rps": 535.0031786120195,
+    "avg_latency_ms": 1816.619848372684,
+    "p95_ms": 3563.441852299999,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 67850
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/go",
+    "variants": [
+      "/cpu?type=sha256",
+      "/cpu?type=gzip",
+      "/cpu?type=math",
+      "/cpu?type=fibonacci&n=30",
+      "/cpu?type=image"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: go-service
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["go-service:8080"]
+        labels:
+          service: go-fiber
+
+  - job_name: rust-service
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["rust-service:8080"]
+        labels:
+          service: rust-axum
+
+  - job_name: java-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["java-service:8080"]
+        labels:
+          service: java-webflux
+
+  - job_name: node-service
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["node-service:8080"]
+        labels:
+          service: node-fastify

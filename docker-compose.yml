@@ -1,0 +1,175 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: benchmark
+      POSTGRES_PASSWORD: benchmark
+      POSTGRES_DB: benchmark
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks:
+      - benchmark-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U benchmark -d benchmark"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    networks:
+      - benchmark-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  go-service:
+    build: ./services/go
+    environment:
+      PORT: "8080"
+      DATABASE_URL: postgres://benchmark:benchmark@postgres:5432/benchmark?sslmode=disable
+      REDIS_URL: redis://redis:6379
+      SERVICE_NAME: go-fiber
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - benchmark-net
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 512M
+
+  rust-service:
+    build: ./services/rust
+    environment:
+      PORT: "8080"
+      DATABASE_URL: postgres://benchmark:benchmark@postgres:5432/benchmark
+      REDIS_URL: redis://redis:6379
+      SERVICE_NAME: rust-axum
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - benchmark-net
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 512M
+
+  java-service:
+    build: ./services/java
+    environment:
+      SERVER_PORT: "8080"
+      SPRING_R2DBC_URL: r2dbc:postgresql://postgres:5432/benchmark
+      SPRING_DATASOURCE_USERNAME: benchmark
+      SPRING_DATASOURCE_PASSWORD: benchmark
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: "6379"
+      SERVICE_NAME: java-webflux
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - benchmark-net
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 768M
+
+  node-service:
+    build: ./services/node
+    environment:
+      PORT: "8080"
+      DATABASE_URL: postgres://benchmark:benchmark@postgres:5432/benchmark
+      REDIS_URL: redis://redis:6379
+      SERVICE_NAME: node-fastify
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - benchmark-net
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 512M
+
+  nginx:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./scripts/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "8080:8080"
+    depends_on:
+      - go-service
+      - rust-service
+      - java-service
+      - node-service
+    networks:
+      - benchmark-net
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    networks:
+      - benchmark-net
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+      - loki
+    networks:
+      - benchmark-net
+
+  loki:
+    image: grafana/loki:3.1.1
+    command: -config.file=/etc/loki/local-config.yaml
+    ports:
+      - "3100:3100"
+    networks:
+      - benchmark-net
+
+  k6:
+    image: grafana/k6:0.54.0
+    volumes:
+      - ./load-tests/k6:/scripts:ro
+      - ./reports:/reports
+    networks:
+      - benchmark-net
+    profiles:
+      - load-test
+
+networks:
+  benchmark-net:
+    driver: bridge
+
+volumes:
+  postgres_data:

@@ -1,0 +1,23 @@
+{
+  "service": "java",
+  "scenario": "plaintext",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:19:00.463Z",
+  "metrics": {
+    "rps": 4063.976205738344,
+    "avg_latency_ms": 227.92471980393415,
+    "p95_ms": 375.10330839999995,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 488589
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/java",
+    "variants": [
+      "/plaintext"
+    ]
+  }
+}

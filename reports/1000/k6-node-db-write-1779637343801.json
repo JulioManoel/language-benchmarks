@@ -1,0 +1,25 @@
+{
+  "service": "node",
+  "scenario": "db-write",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:42:23.801Z",
+  "metrics": {
+    "rps": 471.39197974528025,
+    "avg_latency_ms": 1808.6942767275864,
+    "p95_ms": 3708.353919999998,
+    "p99_ms": 0,
+    "error_rate": 0.0038203544933588024,
+    "total_requests": 67533
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/node",
+    "variants": [
+      "/db-write",
+      "/db-write",
+      "/db-write"
+    ]
+  }
+}

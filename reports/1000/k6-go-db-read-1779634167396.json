@@ -1,0 +1,25 @@
+{
+  "service": "go",
+  "scenario": "db-read",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T14:49:27.396Z",
+  "metrics": {
+    "rps": 3344.022002725721,
+    "avg_latency_ms": 272.26032276572914,
+    "p95_ms": 519.544521,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 402996
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/go",
+    "variants": [
+      "/db-read",
+      "/db-read?type=paginated&page=1&limit=20",
+      "/db-read?type=join"
+    ]
+  }
+}

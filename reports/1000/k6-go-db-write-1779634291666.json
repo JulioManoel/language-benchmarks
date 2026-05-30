@@ -1,0 +1,25 @@
+{
+  "service": "go",
+  "scenario": "db-write",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T14:51:31.666Z",
+  "metrics": {
+    "rps": 789.2074247197054,
+    "avg_latency_ms": 1244.468033572065,
+    "p95_ms": 1830.37775075,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 96216
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/go",
+    "variants": [
+      "/db-write",
+      "/db-write",
+      "/db-write"
+    ]
+  }
+}

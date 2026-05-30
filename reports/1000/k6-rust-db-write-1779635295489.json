@@ -1,0 +1,25 @@
+{
+  "service": "rust",
+  "scenario": "db-write",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:08:15.489Z",
+  "metrics": {
+    "rps": 850.3028513587931,
+    "avg_latency_ms": 1153.183855174707,
+    "p95_ms": 2062.01883965,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 104160
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/rust",
+    "variants": [
+      "/db-write",
+      "/db-write",
+      "/db-write"
+    ]
+  }
+}

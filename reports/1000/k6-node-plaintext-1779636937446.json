@@ -1,0 +1,23 @@
+{
+  "service": "node",
+  "scenario": "plaintext",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:35:37.446Z",
+  "metrics": {
+    "rps": 1651.2804028197954,
+    "avg_latency_ms": 589.578468844448,
+    "p95_ms": 1382.254718,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 199561
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/node",
+    "variants": [
+      "/plaintext"
+    ]
+  }
+}

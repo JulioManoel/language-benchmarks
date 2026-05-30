@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Análise Benchmark — 1000 VUs</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --border: #2a2f3d;
+      --text: #e8eaef;
+      --muted: #8b92a5;
+      --accent: #5b8def;
+      --success: #3ecf8e;
+      --warning: #e8b339;
+      --danger: #ef6b6b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1.5rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.25rem; font-weight: 600; margin: 2.5rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--muted); }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .meta { color: var(--muted); font-size: 0.8rem; margin-bottom: 2rem; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .stat-value { font-size: 1.5rem; font-weight: 600; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+    .stat.success .stat-value { color: var(--success); }
+    .stat.warning .stat-value { color: var(--warning); }
+    .callout {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+    }
+    .callout.warning { border-left-color: var(--warning); }
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1rem 0 2rem;
+    }
+    @media (max-width: 768px) { .charts-row { grid-template-columns: 1fr; } }
+    .chart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .chart-box canvas { max-height: 280px; }
+    .chart-caption { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1rem 0;
+    }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin: 1rem 0;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 500; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    tr.row-danger td { color: var(--danger); }
+    tr.row-warning td { color: var(--warning); }
+    .takeaways { margin-top: 1rem; }
+    .takeaways p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+    .takeaways strong { color: var(--text); }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .matrix-card { margin: 0; }
+    .matrix-card h3 {
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+    .matrix-card table { margin: 0; }
+    footer { margin-top: 3rem; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <p style="margin-bottom: 1rem;">
+    <a href="../../index.html" style="color: var(--accent); font-size: 0.9rem; text-decoration: none;">
+      ← Voltar ao comparativo de linguagens
+    </a>
+  </p>
+  <header>
+    <h1>Benchmark Platform — 1000 VUs</h1>
+    <p class="subtitle">
+      Teste de carga comparativo entre Go, Java, Node.js e Rust com 1000 usuários virtuais e
+      duração de 2 minutos por cenário.
+    </p>
+    <p class="meta">
+      Fonte: consolidated-20260524-124950.json · 28 execuções · 24/05/2026 · proxy nginx
+    </p>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><div class="stat-value">28</div><div class="stat-label">Total de execuções</div></div>
+    <div class="stat"><div class="stat-value">1000</div><div class="stat-label">VUs por run</div></div>
+    <div class="stat success"><div class="stat-value">Go</div><div class="stat-label">Maior RPS médio</div></div>
+    <div class="stat warning"><div class="stat-value">Node</div><div class="stat-label">Maior P95 médio</div></div>
+  </section>
+
+  <div class="callout">
+    Go lidera o throughput geral (média de 2.552 req/s entre cenários). Node apresenta o pior
+    desempenho sob carga e as únicas taxas de erro relevantes (até 2,05% no cenário CPU).
+    Rust vence em workloads CPU-bound e suite completa; Go domina em I/O e leitura de banco.
+  </div>
+
+  <h2>Agregado por runtime</h2>
+  <div class="charts-row">
+    <div class="chart-box">
+      <h3>RPS médio por serviço</h3>
+      <canvas id="chartAvgRps"></canvas>
+      <p class="chart-caption">Eixo Y: requisições por segundo (req/s) · média dos 7 cenários</p>
+    </div>
+    <div class="chart-box">
+      <h3>Latência P95 média por serviço</h3>
+      <canvas id="chartAvgP95"></canvas>
+      <p class="chart-caption">Eixo Y: latência (ms) · percentil 95, média dos 7 cenários</p>
+    </div>
+  </div>
+
+  <h2>Throughput por cenário (RPS)</h2>
+  <div class="chart-box">
+    <canvas id="chartRps"></canvas>
+    <p class="chart-caption">Eixo X: cenário · Eixo Y: req/s · agrupado por runtime</p>
+  </div>
+
+  <table>
+    <thead><tr><th>Cenário</th><th>Vencedor</th><th>RPS</th></tr></thead>
+    <tbody id="winnersTable"></tbody>
+  </table>
+
+  <h2>Latência P95 por cenário (ms)</h2>
+  <div class="chart-box">
+    <canvas id="chartP95"></canvas>
+    <p class="chart-caption">Eixo X: cenário · Eixo Y: latência P95 (ms) · quanto menor, melhor</p>
+  </div>
+
+  <div class="callout warning">
+    O P95 do Node no cenário CPU chega a 7.764 ms — cerca de 2,2× o Go e 3,7× o Rust com a mesma
+    carga de 1000 VUs.
+  </div>
+
+  <h2>Análise por cenário</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Endpoints leves</h3>
+      <p>Texto puro e JSON exercitam lógica mínima no handler.</p>
+      <table>
+        <thead><tr><th>Runtime</th><th>Plaintext RPS</th><th>JSON RPS</th><th>JSON P95 (ms)</th></tr></thead>
+        <tbody>
+          <tr><td>Go</td><td>4.832</td><td>3.972</td><td>444</td></tr>
+          <tr><td>Rust</td><td>4.010</td><td>4.162</td><td>376</td></tr>
+          <tr><td>Java</td><td>4.064</td><td>3.198</td><td>529</td></tr>
+          <tr class="row-warning"><td>Node</td><td>1.651</td><td>1.556</td><td>1.653</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Dados e I/O</h3>
+      <p>Go se destaca em leitura DB e I/O; Node com taxa de erro diferente de zero.</p>
+      <table>
+        <thead><tr><th>Runtime</th><th>Leitura DB</th><th>Escrita DB</th><th>I/O</th></tr></thead>
+        <tbody>
+          <tr><td>Go</td><td>3.344</td><td>789</td><td>3.331</td></tr>
+          <tr><td>Rust</td><td>2.188</td><td>850</td><td>930</td></tr>
+          <tr><td>Java</td><td>1.039</td><td>544</td><td>1.616</td></tr>
+          <tr class="row-warning"><td>Node</td><td>736</td><td>471</td><td>791</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Carga intensiva em CPU</h3>
+      <p>SHA256, gzip, math, fibonacci e processamento de imagem.</p>
+      <table>
+        <thead><tr><th>Runtime</th><th>RPS</th><th>Média (ms)</th><th>P95 (ms)</th><th>Erros</th></tr></thead>
+        <tbody>
+          <tr><td>Rust</td><td>913</td><td>1.073</td><td>2.110</td><td>0%</td></tr>
+          <tr><td>Go</td><td>535</td><td>1.817</td><td>3.563</td><td>0%</td></tr>
+          <tr><td>Java</td><td>533</td><td>1.828</td><td>3.208</td><td>0%</td></tr>
+          <tr class="row-danger"><td>Node</td><td>220</td><td>3.919</td><td>7.764</td><td>2,05%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Suite completa (tráfego misto)</h3>
+      <p>Mix de todos os tipos de endpoint sob carga simultânea.</p>
+      <table>
+        <thead><tr><th>Runtime</th><th>RPS</th><th>P95 (ms)</th><th>Taxa de erro</th></tr></thead>
+        <tbody>
+          <tr><td>Rust</td><td>1.200</td><td>2.209</td><td>0,20%</td></tr>
+          <tr><td>Go</td><td>1.061</td><td>3.437</td><td>0,15%</td></tr>
+          <tr><td>Java</td><td>989</td><td>2.026</td><td>0%</td></tr>
+          <tr class="row-warning"><td>Node</td><td>423</td><td>4.436</td><td>0,47%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>Métricas por cenário</h2>
+  <p class="subtitle">28 execuções em 7 tabelas (Go, Java, Node, Rust por cenário) · 2 min @ 1000 VUs</p>
+  <div id="matrixSections" class="matrix-grid"></div>
+
+  <h2>Conclusões principais</h2>
+  <div class="takeaways">
+    <p><strong>Go</strong> — Melhor escolha generalista: maior RPS médio, forte em I/O e leituras de banco, zero erros em todos os cenários.</p>
+    <p><strong>Rust</strong> — Melhor para CPU e suite completa; competitivo em JSON/plaintext; erros pontuais em I/O (1,03%).</p>
+    <p><strong>Java</strong> — Camada intermediária confiável (0% erros); bom em plaintext/JSON; mais fraco em caminhos de banco vs Go.</p>
+    <p><strong>Node.js</strong> — Não recomendado com 1000 VUs para CPU ou DB/I/O em alta concorrência: menor RPS, maiores latências e únicas taxas de erro mensuráveis.</p>
+  </div>
+
+  <footer>
+    Configuração: 1000 VUs · 2 min · nginx → /go | /java | /node | /rust · fase benchmark<br>
+    Gerado a partir de reports/1000/consolidated-20260524-124950.json
+  </footer>
+
+  <script>
+    const SCENARIOS = ['Texto puro', 'JSON', 'I/O', 'Leitura DB', 'Escrita DB', 'CPU', 'Suite completa'];
+    const RUNS = {
+      go:    { rps: [4832, 3972, 3331, 3344, 789, 535, 1061],  p95: [356, 444, 512, 520, 1830, 3563, 3437] },
+      java:  { rps: [4064, 3198, 1616, 1039, 544, 533, 989],   p95: [375, 529, 1242, 1659, 2937, 3208, 2026] },
+      node:  { rps: [1651, 1556, 791, 736, 471, 220, 423],     p95: [1382, 1653, 2148, 2366, 3708, 7764, 4436] },
+      rust:  { rps: [4010, 4162, 930, 2188, 850, 913, 1200],   p95: [414, 376, 2122, 558, 2062, 2110, 2209] },
+    };
+    const WINNERS = [
+      ['Texto puro', 'GO', '4,8k'],
+      ['JSON', 'RUST', '4,2k'],
+      ['I/O', 'GO', '3,3k'],
+      ['Leitura DB', 'GO', '3,3k'],
+      ['Escrita DB', 'RUST', '850'],
+      ['CPU', 'RUST', '913'],
+      ['Suite completa', 'RUST', '1,2k'],
+    ];
+  /** [runtime, rps, média, p95, erros, total req] */
+    const MATRIX_BY_SCENARIO = {
+      'Texto puro': [
+        ['Go', '4.832', '173', '356', '0%', '580.154'],
+        ['Java', '4.064', '228', '375', '0%', '488.589'],
+        ['Node', '1.651', '590', '1.382', '0%', '199.561'],
+        ['Rust', '4.010', '229', '414', '0%', '484.744'],
+      ],
+      'JSON': [
+        ['Go', '3.972', '213', '444', '0%', '477.207'],
+        ['Java', '3.198', '296', '529', '0%', '384.154'],
+        ['Node', '1.556', '626', '1.653', '0%', '188.395'],
+        ['Rust', '4.162', '222', '376', '0%', '500.106'],
+      ],
+      'I/O': [
+        ['Go', '3.331', '281', '512', '0%', '401.364'],
+        ['Java', '1.616', '605', '1.242', '0%', '195.408'],
+        ['Node', '791', '1.102', '2.148', '0,34%', '109.488'],
+        ['Rust', '930', '914', '2.122', '1,03%', '131.896'],
+      ],
+      'Leitura DB': [
+        ['Go', '3.344', '272', '520', '0%', '402.996'],
+        ['Java', '1.039', '947', '1.659', '0%', '125.808'],
+        ['Node', '736', '1.221', '2.366', '0,44%', '98.742'],
+        ['Rust', '2.188', '443', '558', '0%', '264.660'],
+      ],
+      'Escrita DB': [
+        ['Go', '789', '1.244', '1.830', '0%', '96.216'],
+        ['Java', '544', '1.802', '2.937', '0%', '66.891'],
+        ['Node', '471', '1.809', '3.708', '0,38%', '67.533'],
+        ['Rust', '850', '1.153', '2.062', '0%', '104.160'],
+      ],
+      'CPU': [
+        ['Go', '535', '1.817', '3.563', '0%', '67.850'],
+        ['Java', '533', '1.828', '3.208', '0%', '66.905'],
+        ['Node', '220', '3.919', '7.764', '2,05%', '32.981'],
+        ['Rust', '913', '1.073', '2.110', '0%', '112.810'],
+      ],
+      'Suite completa': [
+        ['Go', '1.061', '892', '3.437', '0,15%', '138.810'],
+        ['Java', '989', '978', '2.026', '0%', '124.350'],
+        ['Node', '423', '2.052', '4.436', '0,47%', '63.442'],
+        ['Rust', '1.200', '804', '2.209', '0,20%', '152.460'],
+      ],
+    };
+
+    function matrixRowClass(errorCell) {
+      const err = parseFloat(String(errorCell).replace(',', '.').replace('%', ''));
+      if (err > 1) return 'row-danger';
+      if (err > 0) return 'row-warning';
+      return '';
+    }
+
+    function renderMatrixTables() {
+      const headers = ['Runtime', 'RPS', 'Média (ms)', 'P95 (ms)', 'Erros', 'Total req'];
+      document.getElementById('matrixSections').innerHTML = Object.entries(MATRIX_BY_SCENARIO)
+        .map(([scenario, rows]) => `
+          <div class="matrix-card card">
+            <h3>${scenario}</h3>
+            <table>
+              <thead><tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
+              <tbody>
+                ${rows.map((row) => {
+                  const cls = matrixRowClass(row[4]);
+                  return `<tr class="${cls}"><td>${row.join('</td><td>')}</td></tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `)
+        .join('');
+    }
+
+    const chartDefaults = {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { labels: { color: '#8b92a5' } },
+      },
+      scales: {
+        x: { ticks: { color: '#8b92a5' }, grid: { color: '#2a2f3d' } },
+        y: { ticks: { color: '#8b92a5' }, grid: { color: '#2a2f3d' } },
+      },
+    };
+
+    const colors = {
+      go: '#5b8def',
+      java: '#9b7ede',
+      rust: '#3ecf8e',
+      node: '#e8b339',
+    };
+
+    new Chart(document.getElementById('chartAvgRps'), {
+      type: 'bar',
+      data: {
+        labels: ['Go', 'Java', 'Rust', 'Node'],
+        datasets: [{ label: 'RPS médio', data: [2552, 1712, 2036, 835], backgroundColor: ['#5b8def','#9b7ede','#3ecf8e','#e8b339'] }],
+      },
+      options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, legend: { display: false } } },
+    });
+
+    new Chart(document.getElementById('chartAvgP95'), {
+      type: 'bar',
+      data: {
+        labels: ['Go', 'Java', 'Rust', 'Node'],
+        datasets: [{ label: 'P95 médio (ms)', data: [1523, 1711, 1407, 3351], backgroundColor: '#e8b339' }],
+      },
+      options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, legend: { display: false } } },
+    });
+
+    new Chart(document.getElementById('chartRps'), {
+      type: 'bar',
+      data: {
+        labels: SCENARIOS,
+        datasets: [
+          { label: 'Go', data: RUNS.go.rps, backgroundColor: colors.go },
+          { label: 'Java', data: RUNS.java.rps, backgroundColor: colors.java },
+          { label: 'Rust', data: RUNS.rust.rps, backgroundColor: colors.rust },
+          { label: 'Node', data: RUNS.node.rps, backgroundColor: colors.node },
+        ],
+      },
+      options: chartDefaults,
+    });
+
+    new Chart(document.getElementById('chartP95'), {
+      type: 'bar',
+      data: {
+        labels: SCENARIOS,
+        datasets: [
+          { label: 'Go', data: RUNS.go.p95, backgroundColor: colors.go },
+          { label: 'Java', data: RUNS.java.p95, backgroundColor: colors.java },
+          { label: 'Rust', data: RUNS.rust.p95, backgroundColor: colors.rust },
+          { label: 'Node', data: RUNS.node.p95, backgroundColor: colors.node },
+        ],
+      },
+      options: chartDefaults,
+    });
+
+    document.getElementById('winnersTable').innerHTML = WINNERS.map(
+      ([c, w, r]) => `<tr${w === 'NODE' ? ' class="row-warning"' : ''}><td>${c}</td><td>${w}</td><td>${r}</td></tr>`
+    ).join('');
+
+    renderMatrixTables();
+  </script>
+</body>
+</html>

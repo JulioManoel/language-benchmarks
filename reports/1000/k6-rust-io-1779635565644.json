@@ -1,0 +1,26 @@
+{
+  "service": "rust",
+  "scenario": "io",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:12:45.644Z",
+  "metrics": {
+    "rps": 929.7361891285968,
+    "avg_latency_ms": 913.872506678268,
+    "p95_ms": 2122.0396355000003,
+    "p99_ms": 0,
+    "error_rate": 0.010250500394250016,
+    "total_requests": 131896
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/rust",
+    "variants": [
+      "/io?type=redis",
+      "/io?type=file",
+      "/io?type=http",
+      "/io?type=websocket"
+    ]
+  }
+}

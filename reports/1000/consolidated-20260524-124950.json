@@ -1,0 +1,846 @@
+{
+  "generated_at": "2026-05-24T15:49:50.662376+00:00",
+  "total_runs": 28,
+  "runs": [
+    {
+      "source": "k6-go-cpu-1779634421335.json",
+      "service": "go",
+      "scenario": "cpu",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 535.0031786120195,
+        "avg_latency_ms": 1816.619848372684,
+        "p95_ms": 3563.441852299999,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 67850
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/go",
+        "variants": [
+          "/cpu?type=sha256",
+          "/cpu?type=gzip",
+          "/cpu?type=math",
+          "/cpu?type=fibonacci&n=30",
+          "/cpu?type=image"
+        ]
+      },
+      "timestamp": "2026-05-24T14:53:41.335Z"
+    },
+    {
+      "source": "k6-go-db-read-1779634167396.json",
+      "service": "go",
+      "scenario": "db-read",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 3344.022002725721,
+        "avg_latency_ms": 272.26032276572914,
+        "p95_ms": 519.544521,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 402996
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/go",
+        "variants": [
+          "/db-read",
+          "/db-read?type=paginated&page=1&limit=20",
+          "/db-read?type=join"
+        ]
+      },
+      "timestamp": "2026-05-24T14:49:27.396Z"
+    },
+    {
+      "source": "k6-go-db-write-1779634291666.json",
+      "service": "go",
+      "scenario": "db-write",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 789.2074247197054,
+        "avg_latency_ms": 1244.468033572065,
+        "p95_ms": 1830.37775075,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 96216
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/go",
+        "variants": [
+          "/db-write",
+          "/db-write",
+          "/db-write"
+        ]
+      },
+      "timestamp": "2026-05-24T14:51:31.666Z"
+    },
+    {
+      "source": "k6-go-full-suite-1779634677894.json",
+      "service": "go",
+      "scenario": "full-suite",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 1060.592257023524,
+        "avg_latency_ms": 891.9021040730576,
+        "p95_ms": 3436.882177749998,
+        "p99_ms": 0,
+        "error_rate": 0.0014768388444636553,
+        "total_requests": 138810
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/go"
+      },
+      "timestamp": "2026-05-24T14:57:57.893Z"
+    },
+    {
+      "source": "k6-go-io-1779634544780.json",
+      "service": "go",
+      "scenario": "io",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 3330.677948145631,
+        "avg_latency_ms": 280.8553216308836,
+        "p95_ms": 512.3199713,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 401364
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/go",
+        "variants": [
+          "/io?type=redis",
+          "/io?type=file",
+          "/io?type=http",
+          "/io?type=websocket"
+        ]
+      },
+      "timestamp": "2026-05-24T14:55:44.780Z"
+    },
+    {
+      "source": "k6-go-json-1779634044484.json",
+      "service": "go",
+      "scenario": "json",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 3972.049285467904,
+        "avg_latency_ms": 212.6381792916319,
+        "p95_ms": 444.38956929999966,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 477207
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/go",
+        "variants": [
+          "/json"
+        ]
+      },
+      "timestamp": "2026-05-24T14:47:24.484Z"
+    },
+    {
+      "source": "k6-go-plaintext-1779633921683.json",
+      "service": "go",
+      "scenario": "plaintext",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 4831.636727174852,
+        "avg_latency_ms": 173.21248230342306,
+        "p95_ms": 355.86477575,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 580154
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/go",
+        "variants": [
+          "/plaintext"
+        ]
+      },
+      "timestamp": "2026-05-24T14:45:21.683Z"
+    },
+    {
+      "source": "k6-java-cpu-1779636440147.json",
+      "service": "java",
+      "scenario": "cpu",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 532.8810646714911,
+        "avg_latency_ms": 1827.633913339994,
+        "p95_ms": 3208.1349979999995,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 66905
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/java",
+        "variants": [
+          "/cpu?type=sha256",
+          "/cpu?type=gzip",
+          "/cpu?type=math",
+          "/cpu?type=fibonacci&n=30",
+          "/cpu?type=image"
+        ]
+      },
+      "timestamp": "2026-05-24T15:27:20.147Z"
+    },
+    {
+      "source": "k6-java-db-read-1779636186506.json",
+      "service": "java",
+      "scenario": "db-read",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 1039.31985554484,
+        "avg_latency_ms": 946.5485586030044,
+        "p95_ms": 1658.5913803499998,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 125808
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/java",
+        "variants": [
+          "/db-read",
+          "/db-read?type=paginated&page=1&limit=20",
+          "/db-read?type=join"
+        ]
+      },
+      "timestamp": "2026-05-24T15:23:06.506Z"
+    },
+    {
+      "source": "k6-java-db-write-1779636311842.json",
+      "service": "java",
+      "scenario": "db-write",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 543.5226547990751,
+        "avg_latency_ms": 1801.9424762549866,
+        "p95_ms": 2937.0321225,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 66891
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/java",
+        "variants": [
+          "/db-write",
+          "/db-write",
+          "/db-write"
+        ]
+      },
+      "timestamp": "2026-05-24T15:25:11.842Z"
+    },
+    {
+      "source": "k6-java-full-suite-1779636691758.json",
+      "service": "java",
+      "scenario": "full-suite",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 989.2884648504795,
+        "avg_latency_ms": 977.8835655873359,
+        "p95_ms": 2026.174990099999,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 124350
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/java"
+      },
+      "timestamp": "2026-05-24T15:31:31.757Z"
+    },
+    {
+      "source": "k6-java-io-1779636563598.json",
+      "service": "java",
+      "scenario": "io",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 1616.012600702316,
+        "avg_latency_ms": 604.7635919589864,
+        "p95_ms": 1242.4160387999991,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 195408
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/java",
+        "variants": [
+          "/io?type=redis",
+          "/io?type=file",
+          "/io?type=http",
+          "/io?type=websocket"
+        ]
+      },
+      "timestamp": "2026-05-24T15:29:23.598Z"
+    },
+    {
+      "source": "k6-java-json-1779636063376.json",
+      "service": "java",
+      "scenario": "json",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 3198.076052365269,
+        "avg_latency_ms": 296.49476172719227,
+        "p95_ms": 529.1122657,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 384154
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/java",
+        "variants": [
+          "/json"
+        ]
+      },
+      "timestamp": "2026-05-24T15:21:03.376Z"
+    },
+    {
+      "source": "k6-java-plaintext-1779635940463.json",
+      "service": "java",
+      "scenario": "plaintext",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 4063.976205738344,
+        "avg_latency_ms": 227.92471980393415,
+        "p95_ms": 375.10330839999995,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 488589
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/java",
+        "variants": [
+          "/plaintext"
+        ]
+      },
+      "timestamp": "2026-05-24T15:19:00.463Z"
+    },
+    {
+      "source": "k6-node-cpu-1779637496529.json",
+      "service": "node",
+      "scenario": "cpu",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 219.87228584124216,
+        "avg_latency_ms": 3918.4968261686254,
+        "p95_ms": 7763.890467,
+        "p99_ms": 0,
+        "error_rate": 0.020496649586125345,
+        "total_requests": 32981
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/node",
+        "variants": [
+          "/cpu?type=sha256",
+          "/cpu?type=gzip",
+          "/cpu?type=math",
+          "/cpu?type=fibonacci&n=30",
+          "/cpu?type=image"
+        ]
+      },
+      "timestamp": "2026-05-24T15:44:56.529Z"
+    },
+    {
+      "source": "k6-node-db-read-1779637197976.json",
+      "service": "node",
+      "scenario": "db-read",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 735.7463356970552,
+        "avg_latency_ms": 1220.6056029293939,
+        "p95_ms": 2365.87391365,
+        "p99_ms": 0,
+        "error_rate": 0.004415547588665411,
+        "total_requests": 98742
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/node",
+        "variants": [
+          "/db-read",
+          "/db-read?type=paginated&page=1&limit=20",
+          "/db-read?type=join"
+        ]
+      },
+      "timestamp": "2026-05-24T15:39:57.976Z"
+    },
+    {
+      "source": "k6-node-db-write-1779637343801.json",
+      "service": "node",
+      "scenario": "db-write",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 471.39197974528025,
+        "avg_latency_ms": 1808.6942767275864,
+        "p95_ms": 3708.353919999998,
+        "p99_ms": 0,
+        "error_rate": 0.0038203544933588024,
+        "total_requests": 67533
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/node",
+        "variants": [
+          "/db-write",
+          "/db-write",
+          "/db-write"
+        ]
+      },
+      "timestamp": "2026-05-24T15:42:23.801Z"
+    },
+    {
+      "source": "k6-node-full-suite-1779637789561.json",
+      "service": "node",
+      "scenario": "full-suite",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 422.94017526525306,
+        "avg_latency_ms": 2052.4878461236535,
+        "p95_ms": 4436.341511149997,
+        "p99_ms": 0,
+        "error_rate": 0.0047444910311780835,
+        "total_requests": 63442
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/node"
+      },
+      "timestamp": "2026-05-24T15:49:49.561Z"
+    },
+    {
+      "source": "k6-node-io-1779637637061.json",
+      "service": "node",
+      "scenario": "io",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 791.3103956869946,
+        "avg_latency_ms": 1102.2633682813903,
+        "p95_ms": 2148.2597890499987,
+        "p99_ms": 0,
+        "error_rate": 0.003434166301329826,
+        "total_requests": 109488
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/node",
+        "variants": [
+          "/io?type=redis",
+          "/io?type=file",
+          "/io?type=http",
+          "/io?type=websocket"
+        ]
+      },
+      "timestamp": "2026-05-24T15:47:17.061Z"
+    },
+    {
+      "source": "k6-node-json-1779637061224.json",
+      "service": "node",
+      "scenario": "json",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 1555.5449331255304,
+        "avg_latency_ms": 626.0703703047342,
+        "p95_ms": 1652.7441967999998,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 188395
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/node",
+        "variants": [
+          "/json"
+        ]
+      },
+      "timestamp": "2026-05-24T15:37:41.224Z"
+    },
+    {
+      "source": "k6-node-plaintext-1779636937446.json",
+      "service": "node",
+      "scenario": "plaintext",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 1651.2804028197954,
+        "avg_latency_ms": 589.578468844448,
+        "p95_ms": 1382.254718,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 199561
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/node",
+        "variants": [
+          "/plaintext"
+        ]
+      },
+      "timestamp": "2026-05-24T15:35:37.446Z"
+    },
+    {
+      "source": "k6-rust-cpu-1779635421378.json",
+      "service": "rust",
+      "scenario": "cpu",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 912.663292774029,
+        "avg_latency_ms": 1072.5054835748033,
+        "p95_ms": 2109.6406211499993,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 112810
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/rust",
+        "variants": [
+          "/cpu?type=sha256",
+          "/cpu?type=gzip",
+          "/cpu?type=math",
+          "/cpu?type=fibonacci&n=30",
+          "/cpu?type=image"
+        ]
+      },
+      "timestamp": "2026-05-24T15:10:21.378Z"
+    },
+    {
+      "source": "k6-rust-db-read-1779635170530.json",
+      "service": "rust",
+      "scenario": "db-read",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 2187.84438573298,
+        "avg_latency_ms": 442.99984268535326,
+        "p95_ms": 558.03786395,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 264660
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/rust",
+        "variants": [
+          "/db-read",
+          "/db-read?type=paginated&page=1&limit=20",
+          "/db-read?type=join"
+        ]
+      },
+      "timestamp": "2026-05-24T15:06:10.530Z"
+    },
+    {
+      "source": "k6-rust-db-write-1779635295489.json",
+      "service": "rust",
+      "scenario": "db-write",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 850.3028513587931,
+        "avg_latency_ms": 1153.183855174707,
+        "p95_ms": 2062.01883965,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 104160
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/rust",
+        "variants": [
+          "/db-write",
+          "/db-write",
+          "/db-write"
+        ]
+      },
+      "timestamp": "2026-05-24T15:08:15.489Z"
+    },
+    {
+      "source": "k6-rust-full-suite-1779635695179.json",
+      "service": "rust",
+      "scenario": "full-suite",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 1200.1839808642983,
+        "avg_latency_ms": 803.7140005433336,
+        "p95_ms": 2209.377393999999,
+        "p99_ms": 0,
+        "error_rate": 0.0019546110455201365,
+        "total_requests": 152460
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/rust"
+      },
+      "timestamp": "2026-05-24T15:14:55.179Z"
+    },
+    {
+      "source": "k6-rust-io-1779635565644.json",
+      "service": "rust",
+      "scenario": "io",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 929.7361891285968,
+        "avg_latency_ms": 913.872506678268,
+        "p95_ms": 2122.0396355000003,
+        "p99_ms": 0,
+        "error_rate": 0.010250500394250016,
+        "total_requests": 131896
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/rust",
+        "variants": [
+          "/io?type=redis",
+          "/io?type=file",
+          "/io?type=http",
+          "/io?type=websocket"
+        ]
+      },
+      "timestamp": "2026-05-24T15:12:45.644Z"
+    },
+    {
+      "source": "k6-rust-json-1779635047207.json",
+      "service": "rust",
+      "scenario": "json",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 4161.598744556934,
+        "avg_latency_ms": 222.01598920229918,
+        "p95_ms": 375.610311,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 500106
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/rust",
+        "variants": [
+          "/json"
+        ]
+      },
+      "timestamp": "2026-05-24T15:04:07.207Z"
+    },
+    {
+      "source": "k6-rust-plaintext-1779634924383.json",
+      "service": "rust",
+      "scenario": "plaintext",
+      "phase": "benchmark",
+      "metrics": {
+        "rps": 4009.881944911996,
+        "avg_latency_ms": 229.17705158210683,
+        "p95_ms": 413.7137321999999,
+        "p99_ms": 0,
+        "error_rate": 0,
+        "total_requests": 484744
+      },
+      "config": {
+        "vus": 1000,
+        "duration": "2m",
+        "base_url": "http://nginx:8080/rust",
+        "variants": [
+          "/plaintext"
+        ]
+      },
+      "timestamp": "2026-05-24T15:02:04.383Z"
+    }
+  ],
+  "summary_by_service": {
+    "go": {
+      "runs": 7,
+      "avg_rps": 2551.8841176956225,
+      "avg_p95_ms": 1523.2600883071425
+    },
+    "java": {
+      "runs": 7,
+      "avg_rps": 1711.8681283816877,
+      "avg_p95_ms": 1710.937871978571
+    },
+    "node": {
+      "runs": 7,
+      "avg_rps": 835.4409297401644,
+      "avg_p95_ms": 3351.102645092856
+    },
+    "rust": {
+      "runs": 7,
+      "avg_rps": 2036.0301984753753,
+      "avg_p95_ms": 1407.2054853499997
+    }
+  },
+  "summary_by_service_scenario": {
+    "go:cpu": {
+      "runs": 1,
+      "avg_rps": 535.0031786120195,
+      "avg_p95_ms": 3563.441852299999
+    },
+    "go:db-read": {
+      "runs": 1,
+      "avg_rps": 3344.022002725721,
+      "avg_p95_ms": 519.544521
+    },
+    "go:db-write": {
+      "runs": 1,
+      "avg_rps": 789.2074247197054,
+      "avg_p95_ms": 1830.37775075
+    },
+    "go:full-suite": {
+      "runs": 1,
+      "avg_rps": 1060.592257023524,
+      "avg_p95_ms": 3436.882177749998
+    },
+    "go:io": {
+      "runs": 1,
+      "avg_rps": 3330.677948145631,
+      "avg_p95_ms": 512.3199713
+    },
+    "go:json": {
+      "runs": 1,
+      "avg_rps": 3972.049285467904,
+      "avg_p95_ms": 444.38956929999966
+    },
+    "go:plaintext": {
+      "runs": 1,
+      "avg_rps": 4831.636727174852,
+      "avg_p95_ms": 355.86477575
+    },
+    "java:cpu": {
+      "runs": 1,
+      "avg_rps": 532.8810646714911,
+      "avg_p95_ms": 3208.1349979999995
+    },
+    "java:db-read": {
+      "runs": 1,
+      "avg_rps": 1039.31985554484,
+      "avg_p95_ms": 1658.5913803499998
+    },
+    "java:db-write": {
+      "runs": 1,
+      "avg_rps": 543.5226547990751,
+      "avg_p95_ms": 2937.0321225
+    },
+    "java:full-suite": {
+      "runs": 1,
+      "avg_rps": 989.2884648504795,
+      "avg_p95_ms": 2026.174990099999
+    },
+    "java:io": {
+      "runs": 1,
+      "avg_rps": 1616.012600702316,
+      "avg_p95_ms": 1242.4160387999991
+    },
+    "java:json": {
+      "runs": 1,
+      "avg_rps": 3198.076052365269,
+      "avg_p95_ms": 529.1122657
+    },
+    "java:plaintext": {
+      "runs": 1,
+      "avg_rps": 4063.976205738344,
+      "avg_p95_ms": 375.10330839999995
+    },
+    "node:cpu": {
+      "runs": 1,
+      "avg_rps": 219.87228584124216,
+      "avg_p95_ms": 7763.890467
+    },
+    "node:db-read": {
+      "runs": 1,
+      "avg_rps": 735.7463356970552,
+      "avg_p95_ms": 2365.87391365
+    },
+    "node:db-write": {
+      "runs": 1,
+      "avg_rps": 471.39197974528025,
+      "avg_p95_ms": 3708.353919999998
+    },
+    "node:full-suite": {
+      "runs": 1,
+      "avg_rps": 422.94017526525306,
+      "avg_p95_ms": 4436.341511149997
+    },
+    "node:io": {
+      "runs": 1,
+      "avg_rps": 791.3103956869946,
+      "avg_p95_ms": 2148.2597890499987
+    },
+    "node:json": {
+      "runs": 1,
+      "avg_rps": 1555.5449331255304,
+      "avg_p95_ms": 1652.7441967999998
+    },
+    "node:plaintext": {
+      "runs": 1,
+      "avg_rps": 1651.2804028197954,
+      "avg_p95_ms": 1382.254718
+    },
+    "rust:cpu": {
+      "runs": 1,
+      "avg_rps": 912.663292774029,
+      "avg_p95_ms": 2109.6406211499993
+    },
+    "rust:db-read": {
+      "runs": 1,
+      "avg_rps": 2187.84438573298,
+      "avg_p95_ms": 558.03786395
+    },
+    "rust:db-write": {
+      "runs": 1,
+      "avg_rps": 850.3028513587931,
+      "avg_p95_ms": 2062.01883965
+    },
+    "rust:full-suite": {
+      "runs": 1,
+      "avg_rps": 1200.1839808642983,
+      "avg_p95_ms": 2209.377393999999
+    },
+    "rust:io": {
+      "runs": 1,
+      "avg_rps": 929.7361891285968,
+      "avg_p95_ms": 2122.0396355000003
+    },
+    "rust:json": {
+      "runs": 1,
+      "avg_rps": 4161.598744556934,
+      "avg_p95_ms": 375.610311
+    },
+    "rust:plaintext": {
+      "runs": 1,
+      "avg_rps": 4009.881944911996,
+      "avg_p95_ms": 413.7137321999999
+    }
+  }
+}

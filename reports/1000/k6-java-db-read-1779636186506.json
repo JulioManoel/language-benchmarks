@@ -1,0 +1,25 @@
+{
+  "service": "java",
+  "scenario": "db-read",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:23:06.506Z",
+  "metrics": {
+    "rps": 1039.31985554484,
+    "avg_latency_ms": 946.5485586030044,
+    "p95_ms": 1658.5913803499998,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 125808
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/java",
+    "variants": [
+      "/db-read",
+      "/db-read?type=paginated&page=1&limit=20",
+      "/db-read?type=join"
+    ]
+  }
+}

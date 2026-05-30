@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Benchmark Platform — Comparativo de Linguagens</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --border: #2a2f3d;
+      --text: #e8eaef;
+      --muted: #8b92a5;
+      --accent: #5b8def;
+      --success: #3ecf8e;
+      --warning: #e8b339;
+      --danger: #ef6b6b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1.5rem 4rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 1.85rem; font-weight: 600; margin-bottom: 0.5rem; }
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 2.25rem 0 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
+    }
+    h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .hero-cta {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin: 2rem 0;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s ease;
+    }
+    .hero-cta:hover { background: #222633; }
+    .hero-cta-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .hero-cta-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .hero-cta-desc { font-size: 0.9rem; color: var(--muted); }
+    .hero-cta-arrow {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+    .intro {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .intro strong { color: var(--text); }
+    .lang-grid {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .lang-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.35rem 1.5rem;
+    }
+    .lang-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .lang-name { font-size: 1.1rem; font-weight: 600; }
+    .lang-framework {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .lang-type { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 600px) { .pros-cons { grid-template-columns: 1fr; } }
+    .pros-cons h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .pros-cons ul {
+      list-style: none;
+      font-size: 0.88rem;
+    }
+    .pros-cons li {
+      padding: 0.25rem 0 0.25rem 1rem;
+      position: relative;
+      color: var(--muted);
+    }
+    .pros-cons li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+    .pros h4 { color: var(--success); }
+    .pros li::before { background: var(--success); }
+    .cons h4 { color: var(--warning); }
+    .cons li::before { background: var(--warning); }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    .compare-table th,
+    .compare-table td {
+      text-align: left;
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-table th { color: var(--muted); font-weight: 500; }
+    .note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    footer { margin-top: 2.5rem; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Benchmark Platform</h1>
+    <p class="subtitle">
+      Comparativo de Go, Rust, Java e Node.js em cenários HTTP padronizados — mesmos endpoints,
+      payloads e infraestrutura Docker.
+    </p>
+  </header>
+
+  <a class="hero-cta" href="reports/1000/analise-benchmark-1000-vus.html">
+    <div class="hero-cta-label">Relatório de desempenho</div>
+    <div class="hero-cta-title">Análise com 1000 VUs — resultados k6</div>
+    <p class="hero-cta-desc">
+      Gráficos de throughput (RPS), latência P95, matriz completa das 28 execuções e conclusões
+      por cenário (plaintext, JSON, I/O, banco, CPU, suite completa).
+    </p>
+    <div class="hero-cta-arrow">Abrir relatório →</div>
+  </a>
+
+  <div class="intro">
+    Esta plataforma mede <strong>desempenho em runtime</strong>, não qualidade de linguagem em
+    geral. Cada stack usa um framework idiomático: <strong>Fiber</strong> (Go),
+    <strong>Axum</strong> (Rust), <strong>Spring WebFlux</strong> (Java) e
+    <strong>Fastify</strong> (Node). Os números refletem essa combinação linguagem + framework +
+    configuração Docker — use o relatório linkado acima para dados reais sob carga.
+  </div>
+
+  <h2>Visão geral das diferenças</h2>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Linguagem</th>
+        <th>Paradigma</th>
+        <th>Memória</th>
+        <th>Concorrência</th>
+        <th>Perfil típico</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Go</strong></td>
+        <td>Compilada, GC</td>
+        <td>Garbage collector</td>
+        <td>Goroutines + channels</td>
+        <td>APIs, microserviços, DevOps</td>
+      </tr>
+      <tr>
+        <td><strong>Rust</strong></td>
+        <td>Compilada, sem GC</td>
+        <td>Ownership / borrow checker</td>
+        <td>async (Tokio) + threads</td>
+        <td>Sistemas, performance crítica</td>
+      </tr>
+      <tr>
+        <td><strong>Java</strong></td>
+        <td>JVM, GC</td>
+        <td>Heap gerenciado</td>
+        <td>Threads + reactive (WebFlux)</td>
+        <td>Enterprise, ecossistema maduro</td>
+      </tr>
+      <tr>
+        <td><strong>Node.js</strong></td>
+        <td>Interpretada (V8), GC</td>
+        <td>Heap V8</td>
+        <td>Event loop (single-thread)</td>
+        <td>Full-stack JS, I/O leve</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Por linguagem</h2>
+  <div class="lang-grid">
+
+    <article class="lang-card">
+      <div class="lang-header">
+        <span class="lang-name">Go</span>
+        <span class="lang-framework">Fiber</span>
+      </div>
+      <p class="lang-type">Compilada · sintaxe simples · deploy em binário único</p>
+      <div class="pros-cons">
+        <div class="pros">
+          <h4>Vantagens</h4>
+          <ul>
+            <li>Curva de aprendizado baixa e código conciso</li>
+            <li>Excelente para serviços HTTP e concorrência com goroutines</li>
+            <li>Compilação rápida e binário estático fácil de containerizar</li>
+            <li>Bom equilíbrio entre produtividade e performance</li>
+            <li>Ferramental nativo forte (fmt, test, modules)</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Desvantagens</h4>
+          <ul>
+            <li>Menos controle fino de memória que Rust</li>
+            <li>Ecossistema menor que Java/JS em alguns domínios</li>
+            <li>Generics e abstrações mais limitadas que Java em cenários complexos</li>
+            <li>GC pode impactar latência de cauda em cargas extremas</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="lang-card">
+      <div class="lang-header">
+        <span class="lang-name">Rust</span>
+        <span class="lang-framework">Axum</span>
+      </div>
+      <p class="lang-type">Compilada · segurança de memória em compile-time · sem GC</p>
+      <div class="pros-cons">
+        <div class="pros">
+          <h4>Vantagens</h4>
+          <ul>
+            <li>Performance próxima de C/C++ com garantias de segurança</li>
+            <li>Previsibilidade de latência (sem pausas de GC)</li>
+            <li>Ideal para CPU-bound e sistemas de alta exigência</li>
+            <li>Concorrência segura garantida pelo compilador</li>
+            <li>Binários otimizados e footprint controlável</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Desvantagens</h4>
+          <ul>
+            <li>Curva de aprendizado íngreme (borrow checker)</li>
+            <li>Desenvolvimento inicial mais lento que Go ou Node</li>
+            <li>Compilação mais demorada em projetos grandes</li>
+            <li>Menos desenvolvedores no mercado que Java/JS</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="lang-card">
+      <div class="lang-header">
+        <span class="lang-name">Java</span>
+        <span class="lang-framework">Spring WebFlux</span>
+      </div>
+      <p class="lang-type">JVM · madura · reactive stack para I/O não bloqueante</p>
+      <div class="pros-cons">
+        <div class="pros">
+          <h4>Vantagens</h4>
+          <ul>
+            <li>Ecossistema enterprise enorme (Spring, libs, tooling)</li>
+            <li>Muitos profissionais e documentação disponível</li>
+            <li>WebFlux adequado para I/O assíncrono em escala</li>
+            <li>JVM madura com JIT e otimizações de longo prazo</li>
+            <li>Tipagem forte e padrões consolidados em grandes times</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Desvantagens</h4>
+          <ul>
+            <li>Maior consumo de memória (heap JVM)</li>
+            <li>Startup mais lento que Go/Rust nativos</li>
+            <li>Configuração e boilerplate do Spring podem ser pesados</li>
+            <li>Performance bruta em benchmark costuma ficar atrás de Go/Rust</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="lang-card">
+      <div class="lang-header">
+        <span class="lang-name">Node.js</span>
+        <span class="lang-framework">Fastify</span>
+      </div>
+      <p class="lang-type">JavaScript no servidor · event loop · mesmo idioma do front-end</p>
+      <div class="pros-cons">
+        <div class="pros">
+          <h4>Vantagens</h4>
+          <ul>
+            <li>Mesma linguagem no front e no back (time full-stack)</li>
+            <li>Ecossistema npm vasto e prototipagem rápida</li>
+            <li>Bom para I/O leve e APIs com lógica simples</li>
+            <li>Fastify é um dos frameworks HTTP mais rápidos do Node</li>
+            <li>Grande comunidade e facilidade de contratação</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Desvantagens</h4>
+          <ul>
+            <li>Event loop sofre com CPU-bound (bloqueia o processo)</li>
+            <li>Menor throughput sob alta concorrência (ex.: 1000 VUs)</li>
+            <li>Tipagem opcional (TypeScript mitiga, mas é outra camada)</li>
+            <li>GC + single-thread limitam picos de carga intensa</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <h2>Quando escolher cada uma?</h2>
+  <table class="compare-table">
+    <thead>
+      <tr><th>Cenário</th><th>Sugestão</th><th>Motivo</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>API REST genérica, time pequeno</td>
+        <td><strong>Go</strong></td>
+        <td>Produtividade + performance + deploy simples</td>
+      </tr>
+      <tr>
+        <td>Latência previsível, CPU intensivo</td>
+        <td><strong>Rust</strong></td>
+        <td>Sem GC, máximo controle e throughput em CPU</td>
+      </tr>
+      <tr>
+        <td>Legado enterprise, integrações Java</td>
+        <td><strong>Java</strong></td>
+        <td>Ecossistema, contratos corporativos, Spring</td>
+      </tr>
+      <tr>
+        <td>Protótipo rápido, stack JS unificado</td>
+        <td><strong>Node.js</strong></td>
+        <td>Velocidade de entrega; evitar carga CPU pesada</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="note">
+    As recomendações acima são diretrizes gerais. Para esta plataforma, consulte sempre o
+    <a href="reports/1000/analise-benchmark-1000-vus.html" style="color: var(--accent);">relatório
+    de 1000 VUs</a>, onde os mesmos endpoints foram exercitados com k6 sob condições idênticas.
+  </p>
+
+  <footer>
+    Benchmark Platform · Go (Fiber) · Rust (Axum) · Java (WebFlux) · Node (Fastify)<br>
+    <a href="reports/1000/analise-benchmark-1000-vus.html" style="color: var(--accent);">
+      Ver análise de desempenho (1000 VUs)
+    </a>
+  </footer>
+</body>
+</html>

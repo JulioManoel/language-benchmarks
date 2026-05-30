@@ -1,0 +1,26 @@
+{
+  "service": "java",
+  "scenario": "io",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:29:23.598Z",
+  "metrics": {
+    "rps": 1616.012600702316,
+    "avg_latency_ms": 604.7635919589864,
+    "p95_ms": 1242.4160387999991,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 195408
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/java",
+    "variants": [
+      "/io?type=redis",
+      "/io?type=file",
+      "/io?type=http",
+      "/io?type=websocket"
+    ]
+  }
+}

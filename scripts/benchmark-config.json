@@ -1,0 +1,23 @@
+{
+  "warmup": "2m",
+  "phases": [
+    { "name": "moderate", "target_rps": 10000, "duration": "5m" },
+    { "name": "high", "target_rps": 100000, "duration": "5m" },
+    { "name": "extreme", "target_rps": 500000, "duration": "5m" }
+  ],
+  "defaults": {
+    "connections": 200,
+    "threads": 8,
+    "duration": "2m",
+    "payload": "standard"
+  },
+  "services": ["go", "rust", "java", "node"],
+  "endpoints": [
+    "/plaintext",
+    "/json",
+    "/db-read",
+    "/db-write",
+    "/cpu",
+    "/io"
+  ]
+}

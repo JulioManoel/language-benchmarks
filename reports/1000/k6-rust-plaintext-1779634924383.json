@@ -1,0 +1,23 @@
+{
+  "service": "rust",
+  "scenario": "plaintext",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:02:04.383Z",
+  "metrics": {
+    "rps": 4009.881944911996,
+    "avg_latency_ms": 229.17705158210683,
+    "p95_ms": 413.7137321999999,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 484744
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/rust",
+    "variants": [
+      "/plaintext"
+    ]
+  }
+}

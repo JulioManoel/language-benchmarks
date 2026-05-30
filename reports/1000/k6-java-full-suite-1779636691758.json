@@ -1,0 +1,20 @@
+{
+  "service": "java",
+  "scenario": "full-suite",
+  "phase": "benchmark",
+  "suite": "full",
+  "timestamp": "2026-05-24T15:31:31.757Z",
+  "metrics": {
+    "rps": 989.2884648504795,
+    "avg_latency_ms": 977.8835655873359,
+    "p95_ms": 2026.174990099999,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 124350
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/java"
+  }
+}

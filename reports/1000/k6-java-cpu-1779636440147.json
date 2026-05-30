@@ -1,0 +1,27 @@
+{
+  "service": "java",
+  "scenario": "cpu",
+  "phase": "benchmark",
+  "suite": "isolated",
+  "timestamp": "2026-05-24T15:27:20.147Z",
+  "metrics": {
+    "rps": 532.8810646714911,
+    "avg_latency_ms": 1827.633913339994,
+    "p95_ms": 3208.1349979999995,
+    "p99_ms": 0,
+    "error_rate": 0,
+    "total_requests": 66905
+  },
+  "config": {
+    "vus": 1000,
+    "duration": "2m",
+    "base_url": "http://nginx:8080/java",
+    "variants": [
+      "/cpu?type=sha256",
+      "/cpu?type=gzip",
+      "/cpu?type=math",
+      "/cpu?type=fibonacci&n=30",
+      "/cpu?type=image"
+    ]
+  }
+}
